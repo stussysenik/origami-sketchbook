@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "origami-mcp": {
+      "type": "stdio",
+      "command": "/Users/s3nik/Desktop/origami-playground/backend/go/mcp/mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}
