@@ -100,6 +100,18 @@ func (s *server) registerTools() {
 		},
 		handler: s.writePatchHandler,
 	}
+
+	// --- sketchbook.* tools (origami-sketchbook-v1-single-screen) ---------
+	// These six handlers operate on prototypes/<name>/ — the sketchbook
+	// platform's own content surface. They are unrelated to the origami.*
+	// Studio-bridge tools above: different data, different responsibility,
+	// same binary. See backend/go/mcp/tools_sketch.go.
+	s.tools["sketchbook.create"] = toolHandler{def: sketchCreateTool(), handler: s.sketchCreateHandler}
+	s.tools["sketchbook.list"] = toolHandler{def: sketchListTool(), handler: s.sketchListHandler}
+	s.tools["sketchbook.open"] = toolHandler{def: sketchOpenTool(), handler: s.sketchOpenHandler}
+	s.tools["sketchbook.update"] = toolHandler{def: sketchUpdateTool(), handler: s.sketchUpdateHandler}
+	s.tools["sketchbook.annotate"] = toolHandler{def: sketchAnnotateTool(), handler: s.sketchAnnotateHandler}
+	s.tools["sketchbook.resume"] = toolHandler{def: sketchResumeTool(), handler: s.sketchResumeHandler}
 }
 
 func (s *server) listPatchesHandler(ctx context.Context, args json.RawMessage) (any, *rpcError) {
