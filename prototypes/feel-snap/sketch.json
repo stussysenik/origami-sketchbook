@@ -1,0 +1,135 @@
+{
+  "schema": "origami-sketch/v1",
+  "name": "feel-snap",
+  "goal": "P1 of the parametric snap engine — drag two text layers on a golden-ratio foundation and feel composite-boundary snap. Static guide rects mark the 0.382 / 0.618 phi lines. Trackpad rotate snaps to 0°/90°/180°/270°.",
+  "createdAt": "2026-04-13T00:00:00Z",
+  "layers": [
+    {
+      "id": "guideV1",
+      "type": "rect",
+      "x": 0.382,
+      "y": 0.5,
+      "w": 0.002,
+      "h": 0.95,
+      "style": {
+        "background": "rgba(255, 210, 120, 0.35)",
+        "pointerEvents": "none"
+      },
+      "nonSnap": true
+    },
+    {
+      "id": "guideV2",
+      "type": "rect",
+      "x": 0.618,
+      "y": 0.5,
+      "w": 0.002,
+      "h": 0.95,
+      "style": {
+        "background": "rgba(255, 210, 120, 0.35)",
+        "pointerEvents": "none"
+      },
+      "nonSnap": true
+    },
+    {
+      "id": "guideH1",
+      "type": "rect",
+      "x": 0.5,
+      "y": 0.382,
+      "w": 0.98,
+      "h": 0.002,
+      "style": {
+        "background": "rgba(255, 210, 120, 0.35)",
+        "pointerEvents": "none"
+      },
+      "nonSnap": true
+    },
+    {
+      "id": "guideH2",
+      "type": "rect",
+      "x": 0.5,
+      "y": 0.618,
+      "w": 0.98,
+      "h": 0.002,
+      "style": {
+        "background": "rgba(255, 210, 120, 0.35)",
+        "pointerEvents": "none"
+      },
+      "nonSnap": true
+    },
+    {
+      "id": "titleText",
+      "type": "text",
+      "x": 0.5,
+      "y": 0.3,
+      "w": 0.32,
+      "h": 0.09,
+      "text": "DRAG ME",
+      "style": {
+        "color": "#fafafa",
+        "background": "rgba(28, 28, 36, 0.92)",
+        "border": "1px solid rgba(255, 255, 255, 0.12)",
+        "borderRadius": "10px",
+        "textAlign": "center",
+        "fontFamily": "system-ui, -apple-system, sans-serif",
+        "fontWeight": "700",
+        "letterSpacing": "0.02em",
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "touchAction": "none",
+        "userSelect": "none",
+        "cursor": "grab"
+      }
+    },
+    {
+      "id": "subtitleText",
+      "type": "text",
+      "x": 0.5,
+      "y": 0.7,
+      "w": 0.42,
+      "h": 0.07,
+      "text": "and me too",
+      "style": {
+        "color": "#e8dcff",
+        "background": "rgba(48, 28, 66, 0.92)",
+        "border": "1px solid rgba(255, 255, 255, 0.12)",
+        "borderRadius": "10px",
+        "textAlign": "center",
+        "fontFamily": "system-ui, -apple-system, sans-serif",
+        "fontWeight": "500",
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "touchAction": "none",
+        "userSelect": "none",
+        "cursor": "grab"
+      }
+    }
+  ],
+  "patches": [
+    { "id": "snap-title",    "source_file": "snap-titleText.mjs" },
+    { "id": "snap-subtitle", "source_file": "snap-subtitleText.mjs" },
+    { "id": "rot-title",     "source_file": "rotation-titleText.mjs" },
+    { "id": "rot-subtitle",  "source_file": "rotation-subtitleText.mjs" }
+  ],
+  "gestures": [
+    { "id": "panTitle",    "type": "pan",    "target": "titleText" },
+    { "id": "panSubtitle", "type": "pan",    "target": "subtitleText" },
+    { "id": "rotTitle",    "type": "rotate", "target": "titleText" },
+    { "id": "rotSubtitle", "type": "rotate", "target": "subtitleText" }
+  ],
+  "wiring": [
+    { "from": "panTitle",    "to": "snap-title.inputs.touch" },
+    { "from": "panSubtitle", "to": "snap-subtitle.inputs.touch" },
+    { "from": "rotTitle",    "to": "rot-title.inputs.rotate" },
+    { "from": "rotSubtitle", "to": "rot-subtitle.inputs.rotate" },
+
+    { "from": "snap-title.outputs.x",    "to": "titleText.transform.x" },
+    { "from": "snap-title.outputs.y",    "to": "titleText.transform.y" },
+    { "from": "snap-subtitle.outputs.x", "to": "subtitleText.transform.x" },
+    { "from": "snap-subtitle.outputs.y", "to": "subtitleText.transform.y" },
+
+    { "from": "rot-title.outputs.rotation",    "to": "titleText.transform.rotation" },
+    { "from": "rot-subtitle.outputs.rotation", "to": "subtitleText.transform.rotation" }
+  ]
+}

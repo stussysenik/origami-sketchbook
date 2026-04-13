@@ -31,6 +31,25 @@ repo never phones home, and the whole thing runs from `127.0.0.1`.
 Each phase must *earn* the next. v1 ships when you actually use it daily
 and the five M4 sketches feel right.
 
+### Current prototype focus — the parametric snap engine
+
+Active work within v1: a parametric, dependency-injected layer snap
+engine for Instagram Story design. Ships as three prototype shells under
+`prototypes/feel-snap/`, `prototypes/parametric-snap/`, and
+`prototypes/template-snap/`, all consuming a shared engine at
+`prototypes/_parametric-engine/engine-core.mjs`.
+
+The idea: layers compose into a scene graph with one root (the
+"founder"). New layers snap to the **composite boundary** of everything
+already placed, plus an injectable Foundation (golden ratio, thirds,
+halves — extensible to hex, polar). As you build, the "grid" gets
+richer — the composite *is* the grid.
+
+See [`ARCHITECTURE.md §the parametric snap engine`](./ARCHITECTURE.md#the-parametric-snap-engine)
+for the full mental model, and the downstream Swift target's spec at
+[`glyph/docs/superpowers/specs/2026-04-13-glyph-parametric-snap-design.md`](https://github.com/stussysenik/glyph/blob/main/docs/superpowers/specs/2026-04-13-glyph-parametric-snap-design.md)
+for how it ports to iOS.
+
 ## What this is NOT
 
 - ❌ A Figma replacement — we prototype *interaction* + *feel*, not visual mocks

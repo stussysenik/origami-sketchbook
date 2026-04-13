@@ -7,6 +7,17 @@ on in under 15 seconds per iteration.
 See [`VISION.md`](./VISION.md) for the durable north star (pillars,
 phases, non-negotiables).
 
+## Reading this repo
+
+Start here to find what you need:
+
+- [`VISION.md`](./VISION.md) — durable north star: pillars, phases, non-negotiables
+- [`TECHSTACK.md`](./TECHSTACK.md) — what we use and why (no framework, no cloud, no telemetry)
+- [`ARCHITECTURE.md`](./ARCHITECTURE.md) — how the runtime, patches, scene graph, and parametric snap engine actually work
+- [`README.md`](./README.md) — this file: orientation, running, directory layout
+
+Currently-active prototype series: the [parametric snap engine](#parametric-snap-engine-prototypes) — `feel-snap`, `parametric-snap`, `template-snap`.
+
 ## Platform vs sketches — read this first
 
 This repo contains two distinct kinds of thing. Keep them straight:
@@ -66,6 +77,35 @@ done without evidence. Full breakdown in
 | `origami-mcp-bridge-v0` | ✅ Landed 2026-04-13 | Studio bridge — extended `origami-mcp` to write JS patches into Origami Studio's live canvas via temp-dir hot-reload | `7370d6e` |
 | `origami-sketchbook-v1-single-screen` | 🔨 In progress | Sketchbook platform — browser runtime + six `sketchbook.*` MCP tools | — |
 
+## Parametric snap engine prototypes
+
+Currently-shipping prototype series: a parametric, DI-driven layer snap
+engine for Instagram Story design. See
+[`ARCHITECTURE.md §the parametric snap engine`](./ARCHITECTURE.md#the-parametric-snap-engine)
+for the full design.
+
+- **`prototypes/feel-snap/`** (P1) — hardcoded 9:16 + golden ratio, two draggable text layers. Goal: nail the *feel* of composite-boundary snap.
+- **`prototypes/parametric-snap/`** (P2) — same engine + foundation switcher (Golden / Thirds / Halves) via tap-button layers. Goal: prove the DI surface switches live.
+- **`prototypes/template-snap/`** (P3) — curated Story composition with brand mark, title, subtitle, CTA — all pre-placed on golden compositional anchors. Goal: feel "tweaking a good layout."
+
+Shared engine at `prototypes/_parametric-engine/engine-core.mjs` — one
+source of truth for all three shells. Kami-format canonical source
+(Swift port target) at top-level
+`patches/foundation-{golden,thirds,halves}.js`, `patches/bbox-targets.js`,
+`patches/snap-resolver.js`, `patches/rotation-cardinal.js`.
+
+Drive them in the browser:
+
+```bash
+cd runtime && pnpm dev
+# http://127.0.0.1:5173/?sketch=feel-snap
+# http://127.0.0.1:5173/?sketch=parametric-snap
+# http://127.0.0.1:5173/?sketch=template-snap
+```
+
+Design spec lives in the downstream Swift target:
+[`glyph/docs/superpowers/specs/2026-04-13-glyph-parametric-snap-design.md`](https://github.com/stussysenik/glyph/blob/main/docs/superpowers/specs/2026-04-13-glyph-parametric-snap-design.md).
+
 ## Privacy contract — non-negotiable
 
 This tool is **personal and private**. These invariants are
@@ -107,15 +147,30 @@ origami-sketchbook/
 │   ├── vite.config.js
 │   └── package.json
 ├── prototypes/               ← sketches live here, one folder each
-│   └── <sketch-name>/
+│   ├── _parametric-engine/   ← SHARED engine-core.mjs (imported by the
+│   │                            three parametric snap prototypes)
+│   ├── feel-snap/            ← P1 parametric snap prototype (feel lane)
+│   ├── parametric-snap/      ← P2 (foundation switcher DI lane)
+│   ├── template-snap/        ← P3 (curated Story template lane)
+│   └── <other-sketches>/
 │       ├── sketch.json
-│       ├── patches/*.js
+│       ├── patches/*.mjs     ← runtime-format ES modules
 │       ├── notes.md
 │       └── history/          ← gitignored
-├── patches/                  ← shared canonical JS patch source
+├── patches/                  ← Kami-format canonical JS patch source
+│   │                            (1:1 Swift port target, NOT runtime-loaded)
+│   ├── foundation-golden.js
+│   ├── foundation-thirds.js
+│   ├── foundation-halves.js
+│   ├── bbox-targets.js
+│   ├── snap-resolver.js
+│   ├── rotation-cardinal.js
+│   └── … (older patches)
 ├── openspec/                 ← specs and change history
 ├── archive/                  ← legacy Instagram Story Builder demo files
 ├── VISION.md                 ← durable north star
+├── TECHSTACK.md              ← what we use and why
+├── ARCHITECTURE.md           ← how the runtime + patches + snap engine work
 ├── README.md                 ← this file
 ├── .mcp.json                 ← Claude Code MCP registration
 └── .env.local
