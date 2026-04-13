@@ -106,19 +106,56 @@
 - YAML has whitespace-sensitivity footguns.
 - TOML has no nested-array ergonomics for wiring.
 
-### D4. Feel math ported from facebookarchive/origami
+### D4. Feel math from facebookarchive/rebound-js (amended 2026-04-13 during M0)
 
-- `SpringCallback.js`, `TransitionFunction.js`, and `LayerHookup.js`
-  under `~/Desktop/origami/Origami Plugin/Code Export/` are the
-  **exact functions Facebook's Quartz Composer Origami plugin used
-  to export "feel" into iOS / Android / JS targets.**
-- They are MIT-licensed (per the archived repo's `LICENSE.md`), and
-  the upstream has been frozen since October 2016 — zero drift risk.
-- We **copy unmodified**, with an `ATTRIBUTION.md` preserving the
-  source link and the MIT notice.
-- Alternative considered: reimplementing spring / transition math
-  from scratch. Rejected — we gain nothing and risk feel regressions
-  against a decade of Meta's empirical tuning.
+**Amended during M0 implementation.** The original decision named
+`SpringCallback.js`, `TransitionFunction.js`, and `LayerHookup.js`
+under `~/Desktop/origami/Origami Plugin/Code Export/` as "the exact
+functions Facebook's Quartz Composer Origami plugin used to export
+feel." That is factually wrong about `SpringCallback.js` and
+`TransitionFunction.js` — when opened, those files turn out to be
+*empty Origami Code Export templates* with literal `%@` placeholder
+tokens (e.g. `var set%@Progress = function(progress) {%@};`). They
+are meant to be string-substituted by Origami Studio at export time,
+not executed directly. The real spring math those templates reference
+lives upstream in `facebookarchive/rebound-js`
+(`rebound.SpringSystem`, `rebound.MathUtil.mapValueInRange`).
+
+`LayerHookup.js` is the exception: the `Suffix.js` file in the same
+Code Export dir *does* contain substantive code (the `updateLayers()`
+walker + `transform()` helper that emits the Origami-standard CSS
+transform string). That part is ported unmodified.
+
+**What M0 actually shipped**:
+
+- `runtime/feel/SpringSystem.js` — offline, API-compatible port of the
+  rebound-js public surface (`SpringSystem`, `Spring`, `SpringConfig`,
+  `BouncyConversion`, RK4 integration at 1kHz solver timestep, exact
+  same `createSpringWithBouncinessAndSpeed` curve documented in
+  Origami Studio's spring patch help). ~175 lines.
+- `runtime/feel/MathUtil.js` — `mapValueInRange`, `interpolateColor`,
+  `clamp`, rad/deg helpers. Matches rebound-js MathUtil. ~35 lines.
+- `runtime/feel/LayerHookup.js` — ported unmodified from
+  `Suffix.js`. `transform(el, xlatX, xlatY, scale, rot)` emits the
+  same CSS string Origami Code Export generates, and `updateLayers()`
+  walks a layer dict and applies it. ~35 lines.
+- `runtime/feel/ATTRIBUTION.md` — credits rebound-js (BSD) for
+  physics, facebookarchive/origami `Suffix.js` (MIT) for layer
+  hookup, and documents why this amendment was needed.
+
+**Why reimplement instead of `npm install rebound`**: the privacy
+contract forbids runtime network calls, and more importantly forbids
+any third-party package that could accidentally open one. A ~175-line
+offline port with zero dependencies is the safest shape. The
+equations of motion are the same damped harmonic oscillator
+rebound-js implements, and a Node smoketest confirmed the behavior
+matches: default spring converges exactly to the target after 300
+frames, and `bounciness=18` overshoots to ~1.089 peak (the expected
+rebound output for that parameterization).
+
+The original decision's *intent* — Facebook's empirically-tuned feel
+math rather than a fresh reimplementation of the physics — is
+preserved. Only the source attribution was corrected.
 
 ### D5. Gesture model — browser native, no gesture library
 
