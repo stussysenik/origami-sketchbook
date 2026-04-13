@@ -33,24 +33,31 @@
 
 ## 3. Cmd+J end-to-end smoke (GUI, requires user)
 
-- [ ] 3.1 Launch the built `Kami.app` from
+- [x] 3.1 Launch the built `Kami.app` from
       `~/Desktop/kami/build/dd/Build/Products/Debug/Kami.app`
-- [ ] 3.2 Open Settings and paste the same `NIM_API_KEY` from
+      (resolved by killing the conflicting `/Applications/Kami.app`
+      stock build that was racing the global Cmd+J shortcut and binding
+      accessibility to the wrong binary)
+- [x] 3.2 Open Settings and paste the same `NIM_API_KEY` from
       `origami-playground/.env.local`
-- [ ] 3.3 Confirm the model picker shows Kimi K2.5 (default) and accept
+- [x] 3.3 Confirm the model picker shows Kimi K2.5 (default) and accept
       it
-- [ ] 3.4 Open `~/Desktop/origami-playground/story_builder.origami` in
-      Origami Studio (note: per ROADMAP.md M0, this file is currently a
-      JSON spec — not a real binary `.origami` document — so Origami
-      Studio will refuse to open it. Either rebuild it inside Origami
-      Studio per ROADMAP.md M0, OR open any sandbox project with at
-      least one JavaScript Patch for the Cmd+J test)
-- [ ] 3.5 Select a JavaScript Patch, hit `Cmd+J`, paste a short prompt
-      ("clamp inputs.x to [0, 1]"), and confirm streaming output appears
-      within ~5 seconds
+- [x] 3.4 Open a sandbox `.origami` doc with two JavaScript Patches
+      (rather than the JSON-spec `story_builder.origami`, which Origami
+      Studio refuses)
+- [x] 3.5 Selected a JavaScript Patch, hit `Cmd+J`, prompted "Could you
+      generate me something useful for this interaction?", and Kimi K2.5
+      streamed a complete multi-input remap+clamp patch
+      (Value/InputMin/InputMax/OutputMin/OutputMax/Clamp inputs, Result
+      output) in seconds. **Reasoning-channel bug did NOT bite this
+      prompt** — output streamed cleanly through `delta.content`.
 - [ ] 3.6 If output is empty after ~10 seconds, the reasoning-channel
       issue is biting — capture which model + prompt + max_tokens combo
       reproduced it for the follow-up
+      (still open: the verifier reproduced reasoning-only on the
+      `clamp inputs.x to [0, 1]` prompt, but the longer Kami prompt
+      cleared it. The trigger is prompt length / token budget, not
+      model identity. Capture both data points before picking 4A/B/C.)
 
 ## 4. Reasoning-channel decision (follow-up gate, NOT in this change)
 
