@@ -1,0 +1,76 @@
+{
+  "createdAt": "2026-04-13T02:45:29Z",
+  "gestures": [
+    {
+      "id": "pan1",
+      "target": "root",
+      "type": "pan"
+    }
+  ],
+  "goal": "Tinder-style horizontal card scroll with rubber-band resistance past the first and last card",
+  "layers": [
+    {
+      "h": 0.6,
+      "id": "card0",
+      "style": {
+        "background": "#22223a",
+        "borderRadius": "20px",
+        "color": "#f0f0f0",
+        "fontSize": "32px"
+      },
+      "text": "CARD 1",
+      "type": "text",
+      "w": 0.75,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "h": 0.6,
+      "id": "card1",
+      "style": {
+        "background": "#3a2222",
+        "borderRadius": "20px",
+        "color": "#f0f0f0",
+        "fontSize": "32px"
+      },
+      "text": "CARD 2",
+      "type": "text",
+      "w": 0.75,
+      "x": 1.5,
+      "y": 0.5
+    },
+    {
+      "h": 0.6,
+      "id": "card2",
+      "style": {
+        "background": "#22382e",
+        "borderRadius": "20px",
+        "color": "#f0f0f0",
+        "fontSize": "32px"
+      },
+      "text": "CARD 3",
+      "type": "text",
+      "w": 0.75,
+      "x": 2.5,
+      "y": 0.5
+    }
+  ],
+  "name": "card-swipe-edge-spring",
+  "patches": [
+    {
+      "id": "edge",
+      "source_file": "edge-spring.js"
+    }
+  ],
+  "schema": "origami-sketch/v1",
+  "wiring": [
+    {
+      "from": "pan1",
+      "to": "edge.inputs.touch"
+    },
+    {
+      "from": "edge.outputs.offset",
+      "to": "card0.transform.x"
+    }
+  ]
+}

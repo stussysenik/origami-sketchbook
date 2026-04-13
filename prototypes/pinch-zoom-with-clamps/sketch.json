@@ -1,0 +1,44 @@
+{
+  "createdAt": "2026-04-13T02:45:29Z",
+  "gestures": [
+    {
+      "id": "pinch1",
+      "target": "photo",
+      "type": "pinch"
+    }
+  ],
+  "goal": "Photo viewer: scale 0.8×–3× via wheel-as-pinch with soft sqrt clamp past the bounds, spring home on release",
+  "layers": [
+    {
+      "h": 0.5,
+      "id": "photo",
+      "style": {
+        "background": "linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffcb05 100%)",
+        "borderRadius": "16px",
+        "boxShadow": "0 10px 40px rgba(0,0,0,0.6)"
+      },
+      "type": "rect",
+      "w": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "name": "pinch-zoom-with-clamps",
+  "patches": [
+    {
+      "id": "pinchClamp",
+      "source_file": "pinch-clamp.js"
+    }
+  ],
+  "schema": "origami-sketch/v1",
+  "wiring": [
+    {
+      "from": "pinch1",
+      "to": "pinchClamp.inputs.pinch"
+    },
+    {
+      "from": "pinchClamp.outputs.scale",
+      "to": "photo.transform.scale"
+    }
+  ]
+}

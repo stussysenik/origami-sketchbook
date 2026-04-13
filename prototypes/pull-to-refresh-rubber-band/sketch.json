@@ -1,0 +1,59 @@
+{
+  "createdAt": "2026-04-13T02:45:29Z",
+  "gestures": [
+    {
+      "id": "pan1",
+      "target": "root",
+      "type": "pan"
+    }
+  ],
+  "goal": "iOS Mail-style pull-to-refresh: log-dampened drag past the top, spring snap-back on release",
+  "layers": [
+    {
+      "h": 1,
+      "id": "contentLayer",
+      "style": {
+        "background": "linear-gradient(180deg, #1a1a2a 0%, #0d0d0d 60%)",
+        "borderRadius": "0"
+      },
+      "type": "rect",
+      "w": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "h": 0.12,
+      "id": "labelLayer",
+      "style": {
+        "color": "#888"
+      },
+      "text": "PULL TO REFRESH",
+      "type": "text",
+      "w": 0.8,
+      "x": 0.5,
+      "y": 0.3
+    }
+  ],
+  "name": "pull-to-refresh-rubber-band",
+  "patches": [
+    {
+      "id": "rubber",
+      "source_file": "rubber-band.js"
+    }
+  ],
+  "schema": "origami-sketch/v1",
+  "wiring": [
+    {
+      "from": "pan1",
+      "to": "rubber.inputs.touch"
+    },
+    {
+      "from": "rubber.outputs.y",
+      "to": "contentLayer.transform.y"
+    },
+    {
+      "from": "rubber.outputs.y",
+      "to": "labelLayer.transform.y"
+    }
+  ]
+}

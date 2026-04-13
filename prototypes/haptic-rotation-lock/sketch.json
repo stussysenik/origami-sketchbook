@@ -1,0 +1,48 @@
+{
+  "createdAt": "2026-04-13T02:45:30Z",
+  "gestures": [
+    {
+      "id": "rot1",
+      "target": "target",
+      "type": "rotate"
+    }
+  ],
+  "goal": "Two-finger rotate → snap to 0/45/90/135/180° thresholds → 1.0→1.08→1.0 visual scale pulse on lock entry",
+  "layers": [
+    {
+      "h": 0.5,
+      "id": "target",
+      "style": {
+        "background": "#222",
+        "border": "2px solid #888",
+        "borderRadius": "4px"
+      },
+      "type": "rect",
+      "w": 0.5,
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "name": "haptic-rotation-lock",
+  "patches": [
+    {
+      "id": "rotLock",
+      "source_file": "rotation-lock.js"
+    }
+  ],
+  "schema": "origami-sketch/v1",
+  "wiring": [
+    {
+      "from": "rot1",
+      "to": "rotLock.inputs.rotate"
+    },
+    {
+      "from": "rotLock.outputs.angle",
+      "to": "target.transform.rotation"
+    },
+    {
+      "from": "rotLock.outputs.scale",
+      "to": "target.transform.scale"
+    }
+  ]
+}

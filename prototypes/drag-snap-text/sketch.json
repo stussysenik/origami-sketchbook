@@ -1,0 +1,54 @@
+{
+  "createdAt": "2026-04-13T02:45:29Z",
+  "gestures": [
+    {
+      "id": "pan1",
+      "target": "textLayer",
+      "type": "pan"
+    }
+  ],
+  "goal": "Instagram story text layer — drag to position, rule-of-thirds magnetic snap, scale-pulse haptic on snap entry",
+  "layers": [
+    {
+      "h": 0.12,
+      "id": "textLayer",
+      "style": {
+        "background": "#1a1a1a",
+        "border": "1px solid #333",
+        "borderRadius": "12px",
+        "color": "#f0f0f0"
+      },
+      "text": "YOUR STATEMENT",
+      "type": "text",
+      "w": 0.7,
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "name": "drag-snap-text",
+  "patches": [
+    {
+      "id": "dragSnap",
+      "source_file": "drag-snap.js"
+    }
+  ],
+  "schema": "origami-sketch/v1",
+  "wiring": [
+    {
+      "from": "pan1",
+      "to": "dragSnap.inputs.touch"
+    },
+    {
+      "from": "dragSnap.outputs.x",
+      "to": "textLayer.transform.x"
+    },
+    {
+      "from": "dragSnap.outputs.y",
+      "to": "textLayer.transform.y"
+    },
+    {
+      "from": "dragSnap.outputs.scale",
+      "to": "textLayer.transform.scale"
+    }
+  ]
+}
