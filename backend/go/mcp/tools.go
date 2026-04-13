@@ -110,5 +110,47 @@ func (s *server) generatePatchHandler(ctx context.Context, args json.RawMessage)
 }
 
 func (s *server) writePatchHandler(ctx context.Context, args json.RawMessage) (any, *rpcError) {
-	return nil, &rpcError{Code: errInternal, Message: errors.New("write_patch not yet implemented (task 5 of 9)").Error()}
+	var p struct {
+		NodeID string `json:"node_id"`
+		Code   string `json:"code"`
+	}
+	if err := json.Unmarshal(args, &p); err != nil {
+		return nil, &rpcError{Code: errInvalidParams, Message: err.Error()}
+	}
+	if p.NodeID == "" || p.Code == "" {
+		return nil, &rpcError{Code: errInvalidParams, Message: "node_id and code are required"}
+	}
+	docs, err := s.adapter.Discover(ctx)
+	if err != nil {
+		return nil, &rpcError{Code: errAdapterFailed, Message: err.Error()}
+	}
+	var match *CodeNode
+	for _, doc := range docs {
+		nodes, err := s.adapter.ListNodes(ctx, doc)
+		if err != nil {
+			return nil, &rpcError{Code: errAdapterFailed, Message: err.Error()}
+		}
+		for i := range nodes {
+			if nodes[i].Path == p.NodeID {
+				match = &nodes[i]
+				break
+			}
+		}
+		if match != nil {
+			break
+		}
+	}
+	if match == nil {
+		return nil, &rpcError{Code: errValidationFailed, Message: "node_id not found among open Origami patches"}
+	}
+	backup, err := s.adapter.Write(ctx, *match, p.Code)
+	if err != nil {
+		return nil, &rpcError{Code: errAdapterFailed, Message: err.Error()}
+	}
+	return map[string]any{
+		"ok":          true,
+		"node_id":     match.Path,
+		"backup_path": backup,
+		"bytes":       len(p.Code),
+	}, nil
 }
