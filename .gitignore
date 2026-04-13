@@ -20,3 +20,7 @@ build/
 dist/
 *.log
 backend/go/mcp/mcp
+
+# Sketchbook session-local state and private-by-default per-sketch history
+.mcp-state.json
+prototypes/*/history/
