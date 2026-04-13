@@ -1,10 +1,23 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strings"
 )
+
+const metaDelimiter = "\n---META---\n"
+
+func nimWorkerPath() string {
+	_, file, _, _ := runtime.Caller(0)
+	return filepath.Join(filepath.Dir(file), "..", "..", "python", "nim_worker.py")
+}
 
 func (s *server) registerTools() {
 	s.tools["origami.list_patches"] = toolHandler{
@@ -106,7 +119,79 @@ func (s *server) listPatchesHandler(ctx context.Context, args json.RawMessage) (
 }
 
 func (s *server) generatePatchHandler(ctx context.Context, args json.RawMessage) (any, *rpcError) {
-	return nil, &rpcError{Code: errInternal, Message: errors.New("generate_patch not yet implemented (task 4 of 9)").Error()}
+	var p struct {
+		Prompt    string          `json:"prompt"`
+		IOSpec    json.RawMessage `json:"io_spec"`
+		Model     string          `json:"model,omitempty"`
+		MaxTokens int             `json:"max_tokens,omitempty"`
+	}
+	if err := json.Unmarshal(args, &p); err != nil {
+		return nil, &rpcError{Code: errInvalidParams, Message: err.Error()}
+	}
+	if p.Prompt == "" || len(p.IOSpec) == 0 {
+		return nil, &rpcError{Code: errInvalidParams, Message: "prompt and io_spec are required"}
+	}
+	if p.MaxTokens == 0 {
+		p.MaxTokens = 4000
+	}
+
+	reqJSON, err := json.Marshal(map[string]any{
+		"prompt":     p.Prompt,
+		"io_spec":    json.RawMessage(p.IOSpec),
+		"model":      p.Model,
+		"max_tokens": p.MaxTokens,
+	})
+	if err != nil {
+		return nil, &rpcError{Code: errInternal, Message: err.Error()}
+	}
+
+	worker := nimWorkerPath()
+	cmd := exec.CommandContext(ctx, "python3", worker)
+	cmd.Stdin = bytes.NewReader(reqJSON)
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+
+	if err := cmd.Run(); err != nil {
+		var exitErr *exec.ExitError
+		if errors.As(err, &exitErr) {
+			switch exitErr.ExitCode() {
+			case 2:
+				return nil, &rpcError{
+					Code:    errReasoningOnly,
+					Message: "NIM returned reasoning-only stream; raise max_tokens or pick a non-reasoning model",
+					Data:    map[string]any{"stderr": stderr.String()},
+				}
+			default:
+				return nil, &rpcError{
+					Code:    errNIMUpstream,
+					Message: fmt.Sprintf("nim_worker exited %d", exitErr.ExitCode()),
+					Data:    map[string]any{"stderr": stderr.String()},
+				}
+			}
+		}
+		return nil, &rpcError{Code: errInternal, Message: err.Error()}
+	}
+
+	out := stdout.String()
+	idx := strings.LastIndex(out, metaDelimiter)
+	var code, metaRaw string
+	if idx >= 0 {
+		code = strings.TrimSpace(out[:idx])
+		metaRaw = strings.TrimSpace(out[idx+len(metaDelimiter):])
+	} else {
+		code = strings.TrimSpace(out)
+	}
+	var meta map[string]any
+	if metaRaw != "" {
+		if err := json.Unmarshal([]byte(metaRaw), &meta); err != nil {
+			s.logger.Printf("warn: meta unmarshal: %v", err)
+		}
+	}
+	return map[string]any{
+		"code": code,
+		"meta": meta,
+	}, nil
 }
 
 func (s *server) writePatchHandler(ctx context.Context, args json.RawMessage) (any, *rpcError) {
