@@ -1,0 +1,369 @@
+{
+  "version": 4,
+  "metadata": {
+    "device": "iPhone 15 Pro",
+    "backgroundColor": [0.05, 0.05, 0.05, 1],
+    "title": "Glyph — Story Composer Prototype"
+  },
+  "rootLayer": {
+    "id": "root_01",
+    "class": "Layer",
+    "name": "Screen",
+    "layers": [
+
+      {
+        "id": "canvas_bg",
+        "class": "Rectangle",
+        "name": "Canvas Background",
+        "properties": {
+          "x": 0, "y": 0,
+          "width": 393, "height": 852,
+          "fillColor": [0.05, 0.05, 0.05, 1]
+        }
+      },
+
+      {
+        "id": "grid_overlay_group",
+        "class": "Group",
+        "name": "Grid Overlay",
+        "properties": {
+          "x": 0, "y": 0,
+          "width": 393, "height": 852,
+          "opacity": 1
+        },
+        "layers": [
+          {
+            "id": "grid_line_v1",
+            "class": "Rectangle",
+            "name": "Grid Line V1",
+            "properties": {
+              "x": 131, "y": 0,
+              "width": 1, "height": 852,
+              "fillColor": [0.3, 0.6, 1.0, 0.3]
+            }
+          },
+          {
+            "id": "grid_line_v2",
+            "class": "Rectangle",
+            "name": "Grid Line V2",
+            "properties": {
+              "x": 262, "y": 0,
+              "width": 1, "height": 852,
+              "fillColor": [0.3, 0.6, 1.0, 0.3]
+            }
+          },
+          {
+            "id": "grid_line_h1",
+            "class": "Rectangle",
+            "name": "Grid Line H1",
+            "properties": {
+              "x": 0, "y": 284,
+              "width": 393, "height": 1,
+              "fillColor": [0.3, 0.6, 1.0, 0.3]
+            }
+          },
+          {
+            "id": "grid_line_h2",
+            "class": "Rectangle",
+            "name": "Grid Line H2",
+            "properties": {
+              "x": 0, "y": 568,
+              "width": 393, "height": 1,
+              "fillColor": [0.3, 0.6, 1.0, 0.3]
+            }
+          }
+        ]
+      },
+
+      {
+        "id": "element_text_01",
+        "class": "Group",
+        "name": "Text Element (Draggable)",
+        "properties": {
+          "x": 196, "y": 426,
+          "width": 280, "height": 80,
+          "opacity": 1.0,
+          "rotation": 0
+        },
+        "layers": [
+          {
+            "id": "text_content",
+            "class": "TextLayer",
+            "name": "Text Content",
+            "properties": {
+              "text": "YOUR STATEMENT",
+              "fontSize": 28,
+              "color": [1, 1, 1, 1],
+              "fontFamily": "iA Writer Quattro S",
+              "alignment": "Center",
+              "x": 0, "y": 0,
+              "width": 280, "height": 80
+            }
+          }
+        ]
+      },
+
+      {
+        "id": "element_gif_01",
+        "class": "Group",
+        "name": "GIF Element (Draggable)",
+        "properties": {
+          "x": 196, "y": 250,
+          "width": 200, "height": 200,
+          "opacity": 0.0
+        },
+        "layers": [
+          {
+            "id": "gif_placeholder",
+            "class": "Rectangle",
+            "name": "GIF Placeholder",
+            "properties": {
+              "x": 0, "y": 0,
+              "width": 200, "height": 200,
+              "fillColor": [0.15, 0.15, 0.15, 1],
+              "cornerRadius": 8,
+              "borderColor": [0.4, 0.4, 0.4, 1],
+              "borderWidth": 1
+            }
+          },
+          {
+            "id": "gif_label",
+            "class": "TextLayer",
+            "name": "GIF Label",
+            "properties": {
+              "text": "GIF",
+              "fontSize": 14,
+              "color": [0.5, 0.5, 0.5, 1],
+              "fontFamily": "SF Pro Display",
+              "alignment": "Center",
+              "x": 0, "y": 88,
+              "width": 200, "height": 24
+            }
+          }
+        ]
+      },
+
+      {
+        "id": "snap_indicator_v",
+        "class": "Rectangle",
+        "name": "Snap Indicator Vertical",
+        "properties": {
+          "x": 197, "y": 0,
+          "width": 1, "height": 852,
+          "fillColor": [0.0, 0.9, 0.5, 0.8],
+          "opacity": 0.0
+        }
+      },
+      {
+        "id": "snap_indicator_h",
+        "class": "Rectangle",
+        "name": "Snap Indicator Horizontal",
+        "properties": {
+          "x": 0, "y": 426,
+          "width": 393, "height": 1,
+          "fillColor": [0.0, 0.9, 0.5, 0.8],
+          "opacity": 0.0
+        }
+      },
+
+      {
+        "id": "toolbar_bottom",
+        "class": "Group",
+        "name": "Bottom Toolbar",
+        "properties": {
+          "x": 0, "y": 782,
+          "width": 393, "height": 70
+        },
+        "layers": [
+          {
+            "id": "toolbar_bg",
+            "class": "Rectangle",
+            "name": "Toolbar BG",
+            "properties": {
+              "x": 0, "y": 0,
+              "width": 393, "height": 70,
+              "fillColor": [0.1, 0.1, 0.1, 0.95]
+            }
+          },
+          {
+            "id": "btn_text_bg",
+            "class": "Rectangle",
+            "name": "Add Text Button",
+            "properties": {
+              "x": 30, "y": 10,
+              "width": 60, "height": 50,
+              "fillColor": [0.2, 0.2, 0.2, 1],
+              "cornerRadius": 12
+            }
+          },
+          {
+            "id": "btn_text_label",
+            "class": "TextLayer",
+            "name": "Text Label",
+            "properties": {
+              "text": "Aa",
+              "fontSize": 20, "color": [1, 1, 1, 1],
+              "fontFamily": "SF Pro Display", "alignment": "Center",
+              "x": 30, "y": 22, "width": 60, "height": 26
+            }
+          },
+          {
+            "id": "btn_gif_bg",
+            "class": "Rectangle",
+            "name": "Add GIF Button",
+            "properties": {
+              "x": 110, "y": 10,
+              "width": 60, "height": 50,
+              "fillColor": [0.2, 0.2, 0.2, 1],
+              "cornerRadius": 12
+            }
+          },
+          {
+            "id": "btn_gif_label",
+            "class": "TextLayer",
+            "name": "GIF Label",
+            "properties": {
+              "text": "GIF",
+              "fontSize": 14, "color": [1, 1, 1, 1],
+              "fontFamily": "SF Pro Display", "alignment": "Center",
+              "x": 110, "y": 28, "width": 60, "height": 18
+            }
+          },
+          {
+            "id": "btn_grid_bg",
+            "class": "Rectangle",
+            "name": "Grid Toggle Button",
+            "properties": {
+              "x": 190, "y": 10,
+              "width": 60, "height": 50,
+              "fillColor": [0.15, 0.4, 0.9, 1],
+              "cornerRadius": 12
+            }
+          },
+          {
+            "id": "btn_grid_label",
+            "class": "TextLayer",
+            "name": "Grid Label",
+            "properties": {
+              "text": "Grid",
+              "fontSize": 14, "color": [1, 1, 1, 1],
+              "fontFamily": "SF Pro Display", "alignment": "Center",
+              "x": 190, "y": 28, "width": 60, "height": 18
+            }
+          },
+          {
+            "id": "btn_export_bg",
+            "class": "Rectangle",
+            "name": "Export Button",
+            "properties": {
+              "x": 303, "y": 10,
+              "width": 60, "height": 50,
+              "fillColor": [0.9, 0.9, 0.9, 1],
+              "cornerRadius": 12
+            }
+          },
+          {
+            "id": "btn_export_label",
+            "class": "TextLayer",
+            "name": "Export Label",
+            "properties": {
+              "text": "↗",
+              "fontSize": 22, "color": [0.05, 0.05, 0.05, 1],
+              "fontFamily": "SF Pro Display", "alignment": "Center",
+              "x": 303, "y": 18, "width": 60, "height": 30
+            }
+          }
+        ]
+      }
+
+    ]
+  },
+
+  "patches": [
+    {
+      "id": "patch_interaction_drag",
+      "class": "Interaction",
+      "name": "Drag Gesture",
+      "settings": { "type": "drag" }
+    },
+    {
+      "id": "patch_interaction_tap_grid",
+      "class": "Interaction",
+      "name": "Tap Grid Button",
+      "settings": { "type": "tap", "layerId": "btn_grid_bg" }
+    },
+    {
+      "id": "patch_grid_toggle",
+      "class": "Counter",
+      "name": "Grid Type Counter",
+      "settings": { "min": 0, "max": 3, "wrap": true }
+    },
+    {
+      "id": "patch_grid_overlay",
+      "class": "JavaScript",
+      "name": "Grid Overlay",
+      "settings": {
+        "script": "// Full source: patches/grid-overlay.js  — open with Kami (Cmd+J) to modify.\nfunction(inputs){var type=inputs.gridType||0;var colRatios=[],rowRatios=[];if(type===0){colRatios=[1/3,2/3];rowRatios=[1/3,2/3];}else if(type===1){colRatios=[0.5];rowRatios=[0.5];}else if(type===2){var G=1.618;colRatios=[1/G];rowRatios=[1/G];}else{var c=Math.max(1,Math.min(inputs.columns||3,12));var r=Math.max(1,Math.min(inputs.rows||3,12));for(var i=1;i<c;i++)colRatios.push(i/c);for(var j=1;j<r;j++)rowRatios.push(j/r);}var lines=[];colRatios.forEach(function(x){lines.push({x1:x,y1:0,x2:x,y2:1,axis:'vertical'});});rowRatios.forEach(function(y){lines.push({x1:0,y1:y,x2:1,y2:y,axis:'horizontal'});});return{lineJSON:JSON.stringify(lines),opacity:inputs.opacity||0.25};}"
+      },
+      "inputs": {
+        "gridType": 0,
+        "opacity": 0.25,
+        "columns": 3,
+        "rows": 3
+      }
+    },
+    {
+      "id": "patch_snap_math",
+      "class": "JavaScript",
+      "name": "Snap Math",
+      "settings": {
+        "script": "// Full source: patches/snap-math.js  — open with Kami (Cmd+J) to modify.\nfunction(inputs){var rX=inputs.rawX||0.5;var rY=inputs.rawY||0.5;var radius=inputs.snapRadius||0.03;var enabled=inputs.snapEnabled!==undefined?inputs.snapEnabled:true;var lines=[];try{lines=JSON.parse(inputs.gridJSON||'[]');}catch(e){}var tX=[0.5],tY=[0.5];lines.forEach(function(l){if(l.axis==='vertical')tX.push(l.x1);if(l.axis==='horizontal')tY.push(l.y1);});function snap(v,targets){var best=null,d=Infinity;targets.forEach(function(t){var dd=Math.abs(v-t);if(dd<d){d=dd;best=t;}});if(best!==null&&d<=radius)return{s:best,snapped:true,strength:1-d/radius};return{s:v,snapped:false,strength:0};}var sx=enabled?snap(rX,tX):{s:rX,snapped:false,strength:0};var sy=enabled?snap(rY,tY):{s:rY,snapped:false,strength:0};return{snappedX:sx.s,snappedY:sy.s,didSnapX:sx.snapped,didSnapY:sy.snapped,snapStrength:Math.max(sx.strength,sy.strength)};}"
+      }
+    },
+    {
+      "id": "patch_rotation_snap",
+      "class": "JavaScript",
+      "name": "Rotation Snap",
+      "settings": {
+        "script": "// Full source: patches/rotation-snap.js  — open with Kami (Cmd+J) to modify.\nfunction(inputs){var raw=inputs.rawAngle||0;var step=inputs.snapStep||45;var r=inputs.snapRadius||8;var enabled=inputs.snapEnabled!==undefined?inputs.snapEnabled:true;if(!enabled)return{snappedAngle:raw,didSnap:false,snapBurst:0};var n=((raw%360)+360)%360;var nearest=Math.round(n/step)*step;var delta=n-nearest;var abs=Math.abs(delta);var snapped=abs<=r;var burst=snapped?(1-abs/r):0;var angle=snapped?nearest:n;if(angle>180)angle-=360;return{snappedAngle:angle,didSnap:snapped,snapBurst:burst,nearestStep:nearest>180?nearest-360:nearest};}"
+      }
+    },
+    {
+      "id": "patch_element_drag",
+      "class": "JavaScript",
+      "name": "Element Drag",
+      "settings": {
+        "script": "// Full source: patches/element-drag.js  — open with Kami (Cmd+J) to modify.\nfunction(inputs){var tX=inputs.touchX||0.5;var tY=inputs.touchY||0.5;var dragging=inputs.isDragging||false;var released=inputs.justReleased||false;var sX=inputs.snappedX||tX;var sY=inputs.snappedY||tY;var dsX=inputs.didSnapX||false;var dsY=inputs.didSnapY||false;var str=inputs.snapStrength||0;var hw=0.1,hh=0.05;var cX=Math.max(hw,Math.min(1-hw,tX));var cY=Math.max(hh,Math.min(1-hh,tY));var fX=cX+((dsX?sX:cX)-cX)*str*0.6;var fY=cY+((dsY?sY:cY)-cY)*str*0.6;if(released){fX=dsX?sX:cX;fY=dsY?sY:cY;}return{finalX:fX,finalY:fY,isLocked:!dragging&&(dsX||dsY),dragOpacity:dragging?0.75:1.0,scaleBoost:dragging?1.05:1.0,showSnapLine:dragging&&str>0.3};}"
+      }
+    },
+    {
+      "id": "patch_haptic",
+      "class": "Haptic",
+      "name": "Snap Haptic",
+      "settings": { "type": "selection" }
+    }
+  ],
+
+  "connections": [
+    { "from": "patch_interaction_tap_grid.tap",       "to": "patch_grid_toggle.increase" },
+    { "from": "patch_grid_toggle.count",              "to": "patch_grid_overlay.gridType" },
+    { "from": "patch_grid_overlay.lineJSON",          "to": "patch_snap_math.gridJSON" },
+    { "from": "patch_interaction_drag.translationX",  "to": "patch_snap_math.rawX" },
+    { "from": "patch_interaction_drag.translationY",  "to": "patch_snap_math.rawY" },
+    { "from": "patch_interaction_drag.isDragging",    "to": "patch_element_drag.isDragging" },
+    { "from": "patch_snap_math.snappedX",             "to": "patch_element_drag.snappedX" },
+    { "from": "patch_snap_math.snappedY",             "to": "patch_element_drag.snappedY" },
+    { "from": "patch_snap_math.didSnapX",             "to": "patch_element_drag.didSnapX" },
+    { "from": "patch_snap_math.didSnapY",             "to": "patch_element_drag.didSnapY" },
+    { "from": "patch_snap_math.snapStrength",         "to": "patch_element_drag.snapStrength" },
+    { "from": "patch_element_drag.finalX",            "to": "element_text_01.x" },
+    { "from": "patch_element_drag.finalY",            "to": "element_text_01.y" },
+    { "from": "patch_element_drag.dragOpacity",       "to": "element_text_01.opacity" },
+    { "from": "patch_element_drag.showSnapLine",      "to": "snap_indicator_v.opacity" },
+    { "from": "patch_element_drag.showSnapLine",      "to": "snap_indicator_h.opacity" },
+    { "from": "patch_snap_math.snapStrength",         "to": "patch_haptic.trigger" },
+    { "from": "patch_interaction_drag.rotation",      "to": "patch_rotation_snap.rawAngle" },
+    { "from": "patch_rotation_snap.snappedAngle",     "to": "element_text_01.rotation" },
+    { "from": "patch_rotation_snap.snapBurst",        "to": "patch_haptic.trigger" }
+  ]
+}
