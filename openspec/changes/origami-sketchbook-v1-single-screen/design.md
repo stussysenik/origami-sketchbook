@@ -15,9 +15,9 @@
 │        origami.generate_patch                                    │
 │        origami.write_patch                                       │
 │      NEW tools (this change):                                    │
-│        sketch_create     sketch_update                           │
-│        sketch_list       sketch_annotate                         │
-│        sketch_open       sketch_resume                           │
+│        sketchbook.create     sketchbook.update                           │
+│        sketchbook.list       sketchbook.annotate                         │
+│        sketchbook.open       sketchbook.resume                           │
 └──────────────┬──────────────────────────────┬────────────────────┘
                │                              │
                │ writes files                 │ (optional) calls
@@ -79,7 +79,7 @@
   path, one failure mode. The existing `.mcp.json` points at the
   compiled binary `backend/go/mcp/mcp` — adding a second server
   would mean a second entry and double the surface area.
-- The new `sketch_*` tools share the same `patches/*.js` file
+- The new `sketchbook.*` tools share the same `patches/*.js` file
   vocabulary as the existing `list_patches` / `write_patch`. Keeping
   them in one server means a sketch can trivially graduate its
   patches into a Studio session via the existing `write_patch` path.
@@ -138,7 +138,7 @@
 1. **`sketch.json` is the ground truth** — every layer, patch
    reference, wire, gesture.
 2. **`history/YYYY-MM-DDTHH-MM-SS.json` is an immutable audit log** —
-   written *before* every `sketch_update` mutation. 30-day rolling
+   written *before* every `sketchbook.update` mutation. 30-day rolling
    window. Older snapshots pruned by the MCP on mutation (not on read).
 3. **`.mcp-state.json` at project root** —
    `{ lastSketch, lastSessionAt, nextTODO? }`, 20 lines tops,
@@ -164,20 +164,20 @@ No database. No migrations. No ORM. To back up a sketch:
 - **`"private": true`** in `package.json` prevents any accidental
   `npm publish`.
 
-### D8. sketch_open does not call Chrome DevTools MCP directly
+### D8. sketchbook.open does not call Chrome DevTools MCP directly
 
 - **MCP-to-MCP direct calls are not part of the MCP protocol.** Only
   the client (Claude Code) can orchestrate calls across multiple
   MCP servers — a tool in `origami-mcp` cannot reach into
   `chrome-devtools-mcp` at runtime.
-- `sketch_open(name)` therefore returns a structured response:
+- `sketchbook.open(name)` therefore returns a structured response:
   `{opened: false, url: "http://127.0.0.1:5173/?sketch=<name>", hint: "calling agent may invoke chrome-devtools-mcp.navigate_page with this URL"}`
 - The calling agent (Claude Code) sees the hint and, if it has the
   Chrome DevTools MCP registered, calls `navigate_page` itself
   afterwards. If not, it prints the URL and moves on.
 - This keeps `origami-mcp` free of any dependency on
   `chrome-devtools-mcp` and lets the user register/unregister the
-  browser MCP independently without breaking `sketch_open`.
+  browser MCP independently without breaking `sketchbook.open`.
 
 ## Risks and Mitigations
 
@@ -185,11 +185,11 @@ No database. No migrations. No ORM. To back up a sketch:
 |------|-----------|--------|------------|
 | Privacy contract drifts as future changes add deps | Medium | High | CSP enforces at browser layer; VISION.md and README.md state the contract as non-negotiable; dependency audit task in M5 |
 | Feel math ported from 2016 does not match modern browser RAF semantics | Low | Medium | Port is pure function — no DOM, no timing primitives. We supply RAF timestamps; the math is stateless. |
-| User confuses `sketch_update` (writes into `prototypes/`) with `write_patch` (writes into Origami temp dirs) | Medium | Low | Distinct paths, distinct tools. Tool descriptions and README clarify. |
+| User confuses `sketchbook.update` (writes into `prototypes/`) with `write_patch` (writes into Origami temp dirs) | Medium | Low | Distinct paths, distinct tools. Tool descriptions and README clarify. |
 | Vite HMR fights with MCP auto-snapshot writes | Low | Medium | MCP writes atomically (tempfile + rename, same pattern as origami-mcp-bridge-v0); Vite picks up the atomic rename as one mtime event |
-| User commits a private sketch to a public remote by accident | Low | High | `.gitignore` defaults put `history/` outside tracking; README documents the risk; remote is `stussysenik/kami-origami-prototype` (personal, not org) |
+| User commits a private sketch to a public remote by accident | Low | High | `.gitignore` defaults put `history/` outside tracking; README documents the risk; remote is `stussysenik/origami-sketchbook` (personal, not org) |
 | Port `5173` is already in use | Medium | Low | `ORIGAMI_SKETCHBOOK_PORT` env var overrides; Vite errors loudly on conflict |
-| User has no Chrome DevTools MCP and `sketch_open` cannot auto-navigate | Medium | Low | Fall back to printing the URL; user clicks manually; no hard dep |
+| User has no Chrome DevTools MCP and `sketchbook.open` cannot auto-navigate | Medium | Low | Fall back to printing the URL; user clicks manually; no hard dep |
 | Schema `origami-sketch/v1` changes mid-implementation | Medium | Medium | Schema version field is mandatory; runtime refuses unknown versions with a clear error; v2 is a separate spec |
 
 ## Open Questions (resolve during build)
@@ -198,7 +198,7 @@ No database. No migrations. No ORM. To back up a sketch:
    into multiple files?** Hypothesis: 500 layers / 50 patches,
    untested. Re-evaluate at M4.
 
-2. **Should `sketch_update` mutations be reversible via a single
+2. **Should `sketchbook.update` mutations be reversible via a single
    `sketch_undo` tool, or is rolling back a history snapshot manually
    enough?** v1 ships with manual rollback; add `sketch_undo` in v2
    if we actually use it enough to feel the friction.
@@ -211,5 +211,5 @@ No database. No migrations. No ORM. To back up a sketch:
    trackpad two-finger rotate?** Probably `wheel` with `ctrlKey`,
    needs empirical check in M2.
 
-5. **Should `sketch_list` show a thumbnail or just metadata?**
+5. **Should `sketchbook.list` show a thumbnail or just metadata?**
    Thumbnail is a nice-to-have; v1 is metadata-only. Revisit in v2.

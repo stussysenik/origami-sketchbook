@@ -1,21 +1,22 @@
 # VISION
 
-**Origami Playground** — a local, private prototyping harness where an LLM
-authors entire screen prototypes into a browser runtime you can tap on in
-under 15 seconds per iteration.
+**Origami Sketchbook** — a local, private authoring platform where an LLM
+agent writes whole-screen interaction prototypes into a browser runtime
+you can tap on in under 15 seconds per iteration.
 
-## The one sentence
+## What this is (one sentence)
 
-An MCP-driven sketchbook for a staff interaction designer, where each
-prototype is *one screen* of interactions — layers, patches, wiring,
-gestures, feel math — written by Claude into a local browser runtime you
-own end-to-end.
+The **Origami Sketchbook** is a *platform*: a browser runtime plus six
+MCP tools (`sketchbook.*`) that let an agent author sketches — one
+folder per interaction — on your local machine. **Sketches are
+content**; the platform never bakes them in. You own every byte, the
+repo never phones home, and the whole thing runs from `127.0.0.1`.
 
 ## Pillars (these do not change across phases)
 
 | Pillar | What it means | How we enforce it |
 |---|---|---|
-| **Power** | The MCP authors whole screens, not one patch body at a time. | Six opinionated `sketch_*` MCP tools that mutate layers, patches, wiring, and gestures together. |
+| **Power** | The MCP authors whole screens, not one patch body at a time. | Six opinionated `sketchbook.*` MCP tools that mutate layers, patches, wiring, and gestures together. |
 | **Precision** | Everything is text. Every sketch is a folder. Every change auto-snapshots. Git is the database. | `sketch.json` schema, `history/` snapshots, `notes.md` annotations, no binary state anywhere. |
 | **Control** | Local. Private. No cloud. No telemetry. No accounts. You own every byte. | Bind to `127.0.0.1`, CSP forbids third-party origins, `.gitignore` defaults for sketch history, no analytics packages ever. |
 
@@ -55,12 +56,12 @@ circle (phase 2). Never the public.
                 │                              │
                 ▼                              ▼
 ┌──────────────────────────┐      ┌──────────────────────────────┐
-│  Sketchbook (v1, THIS)   │      │  Origami Studio + Kami       │
-│  ─ browser runtime       │      │  ─ closed-source native app  │
-│  ─ prototypes/<name>/    │      │  ─ binary .origami format    │
-│  ─ layers + patches +    │      │  ─ Cmd+J for one patch edit  │
-│    wiring + gestures     │      │  ─ origami-mcp-bridge-v0     │
-│  ─ Vite + plain JS       │      │    for agent-driven writes   │
+│  Origami Sketchbook (v1) │      │  Origami Studio + Kami       │
+│  PLATFORM                │      │  ─ closed-source native app  │
+│  ─ runtime/ (Vite + JS)  │      │  ─ binary .origami format    │
+│  ─ sketchbook.* MCP tools│      │  ─ Cmd+J for one patch edit  │
+│  CONTENT                 │      │  ─ origami-mcp-bridge-v0     │
+│  ─ prototypes/<name>/    │      │    for agent-driven writes   │
 └──────────┬───────────────┘      └──────────┬───────────────────┘
            │                                  │
            │           both feed               │
@@ -73,9 +74,9 @@ circle (phase 2). Never the public.
                               │ 1:1 port
                               ▼
            ┌─────────────────────────────────────┐
-           │  Glyph (Swift/Flutter)               │
-           │  ~/Desktop/instagram-story-builder   │
-           │  production target, unchanged        │
+           │  Downstream production targets       │
+           │  (Swift / Flutter / native apps)     │
+           │  out of scope for the sketchbook     │
            └─────────────────────────────────────┘
 ```
 
@@ -87,18 +88,18 @@ which ports 1:1 to Swift.
 ## North-star session
 
 ```
-You:  resume story-builder screen. The magnetic snap feels too
-      aggressive near the line. Back off the exponent. Add a
-      1.0→1.08→1.0 scale pulse on snap entry.
+You:  sketchbook.resume — the magnetic snap feels too aggressive near
+      the grid line. Back off the exponent. Add a 1.0→1.08→1.0 scale
+      pulse on snap entry.
 
-MCP:  reads prototypes/story-builder/sketch.json
-      → edits patches/snap-math.js (exponent tune)
-      → writes new patches/scale-pulse.js
-      → rewires scale-pulse.inputs.trigger ← snap-math.outputs.justSnapped
-      → snapshots history/2026-04-13T14-22-00.json
-      → opens localhost:5173/?sketch=story-builder via Chrome DevTools MCP
-      → watches your drag, reads console, confirms no runtime errors
-      → appends notes.md: "2026-04-13 14:22 — exponent 2.5→2.0, +scale-pulse"
+MCP:  reads prototypes/<last-sketch>/sketch.json
+      → sketchbook.update edit_patch_body snap-math.js (exponent tune)
+      → sketchbook.update add_patch scale-pulse.js
+      → sketchbook.update wire scale-pulse.inputs.trigger ← snap-math.outputs.justSnapped
+      → auto-snapshots history/2026-04-13T14-22-00.json
+      → sketchbook.open returns url; agent navigates via chrome-devtools-mcp
+      → reads console, confirms no runtime errors
+      → sketchbook.annotate "exponent 2.5→2.0, +scale-pulse"
 
 You:  keep that. next, make rotation snap feel lighter too.
 ```

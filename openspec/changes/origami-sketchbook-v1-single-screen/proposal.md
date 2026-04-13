@@ -74,26 +74,26 @@ user conversation 2026-04-13):
     - `prototypes/<sketch-name>/patches/*.js` — the JS patch bodies
       for this sketch
     - `prototypes/<sketch-name>/notes.md` — designer-intent + tuning
-      log, auto-appended by `sketch_annotate`
+      log, auto-appended by `sketchbook.annotate`
     - `prototypes/<sketch-name>/history/` — auto-snapshots per MCP
       update, 30-day rolling window
 - **Six new MCP tools** added to the existing Go `origami-mcp`
   server — registered in `backend/go/mcp/tools_sketch.go` alongside
   the existing `tools.go`, so there is one server, one process, one
   binary:
-    - `sketch_create(name, goal)` — scaffolds folder + empty
+    - `sketchbook.create(name, goal)` — scaffolds folder + empty
       `sketch.json` + `notes.md`
-    - `sketch_list()` — returns all sketches with name, goal,
+    - `sketchbook.list()` — returns all sketches with name, goal,
       last-touched, patch count
-    - `sketch_open(name)` — returns the runtime URL and a hint that
+    - `sketchbook.open(name)` — returns the runtime URL and a hint that
       the calling agent should navigate via `chrome-devtools-mcp.navigate_page`
       if it is registered in the session
-    - `sketch_update(name, operation, payload)` — structured
+    - `sketchbook.update(name, operation, payload)` — structured
       mutations: `add_layer`, `add_patch`, `wire`, `set_gesture`,
       `edit_patch_body`. Auto-snapshots before every mutation.
-    - `sketch_annotate(name, note)` — timestamped append to `notes.md`
-    - `sketch_resume()` — reads `.mcp-state.json`, delegates to
-      `sketch_open` on the last sketch touched
+    - `sketchbook.annotate(name, note)` — timestamped append to `notes.md`
+    - `sketchbook.resume()` — reads `.mcp-state.json`, delegates to
+      `sketchbook.open` on the last sketch touched
 - **New `.mcp-state.json`** at project root — session-local marker,
   `{ lastSketch, lastSessionAt, nextTODO? }`. Gitignored.
 - **New `VISION.md`** at project root — durable north-star document
@@ -148,10 +148,10 @@ user conversation 2026-04-13):
   events to patch inputs. Uses the feel math ported unmodified from
   the archived `facebookarchive/origami` Code Export directory.
 
-- **`sketch-mcp-tools`**: Six MCP tools (`sketch_create`,
-  `sketch_list`, `sketch_open`, `sketch_update`, `sketch_annotate`,
-  `sketch_resume`) that author, mutate, and observe sketches as
-  first-class projects. Every `sketch_update` mutation auto-snapshots.
+- **`sketch-mcp-tools`**: Six MCP tools (`sketchbook.create`,
+  `sketchbook.list`, `sketchbook.open`, `sketchbook.update`, `sketchbook.annotate`,
+  `sketchbook.resume`) that author, mutate, and observe sketches as
+  first-class projects. Every `sketchbook.update` mutation auto-snapshots.
   All six live in the existing Go `origami-mcp` server
   (`backend/go/mcp/tools_sketch.go`) — no second process, no new
   language in the stack.
@@ -180,7 +180,7 @@ Studio bridge capabilities stay unchanged.
     - `runtime/feel/TransitionFunction.js`
     - `runtime/feel/LayerHookup.js`
     - `runtime/feel/ATTRIBUTION.md`
-    - `prototypes/` (populated on first `sketch_create`)
+    - `prototypes/` (populated on first `sketchbook.create`)
     - `backend/go/mcp/tools_sketch.go` — six new Go tool handlers
       alongside the existing `tools.go`
     - `openspec/changes/origami-sketchbook-v1-single-screen/{proposal.md,design.md,tasks.md}`
